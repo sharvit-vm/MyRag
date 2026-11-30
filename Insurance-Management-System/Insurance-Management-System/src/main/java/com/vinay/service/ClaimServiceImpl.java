@@ -39,6 +39,7 @@ public class ClaimServiceImpl implements ClaimService {
 
 	@Override
 	public Claim createNewClaim(Integer policyId, ClaimDto claim) {
+		claim.setClaimNumber(claim.getClaimNumber().trim());
 		InsurancePolicyDto policy = insurancePolicyService.getById(policyId);
 		if (!claim.getPolicy().getId().equals(policy.getId()))
 			throw new ResourceNotFoundException("Claim policy does not match requested policy id...");

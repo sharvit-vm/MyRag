@@ -17,7 +17,6 @@ public class ClaimDto {
 
     private Integer id;
 
-    @NotBlank(message = "Claim Number is required")
     private String claimNumber;
 
     @NotBlank(message = "Description is required")
