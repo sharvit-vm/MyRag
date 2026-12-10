@@ -46,9 +46,15 @@ public class ClientServiceImpl implements ClientService {
 
 	@Override
 	public ClientDto findByEmail(String email) {
+		if (email == null) {
+			throw new IllegalArgumentException("Email must not be null");
+		}
 		String normalizedEmail = email.trim().toLowerCase();
+		if (normalizedEmail.isEmpty()) {
+			throw new IllegalArgumentException("Email must not be empty");
+		}
 		Client client = clientRepository.findByEmail(normalizedEmail)
-				.orElseThrow(() -> new ResourceNotFoundException("Client", "client email", email));
+				.orElseThrow(() -> new ResourceNotFoundException("Client", "client email", normalizedEmail));
 		return modelMapper.map(client, ClientDto.class);
 	}
 
